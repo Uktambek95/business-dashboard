@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Rivojlanish Yo'l Xaritasi</h2>
+<ol class="list-group list-group-numbered">
+    {% for p in plan %}
+    <li class="list-group-item">{{ p.week }} - {{ p.goal }}</li>
+    {% endfor %}
+</ol>
+{% endblock %}

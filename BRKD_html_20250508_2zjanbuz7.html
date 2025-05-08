@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Kirish</h2>
+<form method="post">
+    <input type="text" name="username" placeholder="Foydalanuvchi nomi" class="form-control mb-3" required>
+    <input type="password" name="password" placeholder="Parol" class="form-control mb-3" required>
+    <button type="submit" class="btn btn-primary">Kirish</button>
+</form>
+{% endblock %}

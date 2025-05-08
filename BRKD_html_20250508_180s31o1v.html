@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Vazifalar</h2>
+
+<form method="post">
+    <div class="input-group mb-3">
+        <input type="text" name="title" class="form-control" placeholder="Yangi vazifa...">
+        <button type="submit" class="btn btn-success">Qo'shish</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    {% for task in tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        {{ task.title }}
+        <div>
+            <a href="/tasks/done/{{ task.id }}" class="btn btn-sm btn-info">{{ 'Bajarildi' if task.done else 'Bajarilmadi' }}</a>
+            <a href="/tasks/delete/{{ task.id }}" class="btn btn-sm btn-danger">O'chirish</a>
+        </div>
+    </li>
+    {% endfor %}
+</ul>
+<br>
+<a href="/report/generate" class="btn btn-warning">Hisobotni yuklab oling (PDF)</a>
+{% endblock %}

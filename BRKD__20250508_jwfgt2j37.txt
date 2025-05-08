@@ -1,0 +1,13 @@
+business-dashboard/
+│
+├── app.py                   # Flask backend (asosiy dastur)
+├── requirements.txt         # Kerakli kutubxonalar ro'yxati
+│
+└── templates/               # HTML sahifalar
+    ├── base.html            # Umumiy layout (navbar va sh.k.)
+    ├── login.html           # Kirish sahifasi
+    ├── dashboard.html       # Bosh sahifa (keyin kengaytirishingiz mumkin)
+    ├── roadmap.html         # Rivojlanish yo'l xaritasi
+    ├── tasks.html           # Vazifalar paneli (checklistlar)
+    ├── analyze.html         # SWOT analiz sahifasi
+    └── report.html          # Hisobot uchun sahifa (PDF uchun)
