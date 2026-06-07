@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Hisobot</title>
+</head>
+<body>
+    <h1>Hisobot</h1>
+    {% if business %}
+    <p><strong>Korxona:</strong> {{ business.name }}</p>
+    <p><strong>Oylik daromad:</strong> {{ business.revenue }}</p>
+    {% endif %}
+    <p><strong>Bajarilgan vazifalar:</strong> {{ "%.2f"|format(percentage) }}%</p>
+</body>
+</html>
