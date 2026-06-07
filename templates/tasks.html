@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Vazifalar</h2>
+
+<form method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="input-group mb-3">
+        <input type="text" name="title" class="form-control" placeholder="Yangi vazifa..." maxlength="200" required>
+        <button type="submit" class="btn btn-success">Qo'shish</button>
+    </div>
+</form>
+
+<ul class="list-group">
+    {% for task in tasks %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span class="{{ 'text-decoration-line-through text-muted' if task.done }}">{{ task.title }}</span>
+        <div class="d-flex gap-2">
+            <form method="post" action="{{ url_for('toggle_task', task_id=task.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-info">{{ 'Bajarildi' if task.done else 'Bajarilmadi' }}</button>
+            </form>
+            <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <button type="submit" class="btn btn-sm btn-danger">O'chirish</button>
+            </form>
+        </div>
+    </li>
+    {% else %}
+    <li class="list-group-item text-muted">Hozircha vazifalar yo'q.</li>
+    {% endfor %}
+</ul>
+<br>
+<a href="{{ url_for('generate_report') }}" class="btn btn-warning">Hisobotni yuklab oling (PDF)</a>
+{% endblock %}

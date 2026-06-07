@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Xush kelibsiz!</h2>
+<p>Bu yerda korxona ma'lumotlarini ko'rish va nazorat qilish mumkin.</p>
+
+<ul class="list-group">
+    <li class="list-group-item"><a href="{{ url_for('tasks') }}">Vazifalar</a></li>
+    <li class="list-group-item"><a href="{{ url_for('analyze') }}">SWOT Analiz</a></li>
+    <li class="list-group-item"><a href="{{ url_for('roadmap') }}">Yo'l Xaritasi</a></li>
+    <li class="list-group-item"><a href="{{ url_for('generate_report') }}">Hisobotni yuklab olish</a></li>
+</ul>
+{% endblock %}
